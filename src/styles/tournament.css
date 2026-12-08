@@ -1,0 +1,227 @@
+/* Phase 6 Tournament setup, intermission, and champion podium styles. */
+
+.tournament-page {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  display: grid;
+  place-items: center;
+  padding: max(16px, var(--safe-top)) max(18px, var(--safe-right)) max(16px, var(--safe-bottom)) max(18px, var(--safe-left));
+  background: radial-gradient(circle, #BA897326 1.05px, transparent 1.15px) 0 0 / 19px 19px, var(--bg-paper);
+}
+
+.tournament-card {
+  width: min(100%, 760px);
+  padding: clamp(16px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 6px 0 #D8BDC1;
+}
+
+.tournament-setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tournament-setup-head h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 950;
+}
+
+.tournament-players-row,
+.tournament-scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tournament-mode-chip,
+.tournament-vs {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink-primary);
+  background: var(--lemon-light);
+  font-size: .84rem;
+  font-weight: 900;
+}
+
+.tournament-section {
+  display: grid;
+  gap: 10px;
+}
+
+.tournament-section h2 {
+  font-size: 1.05rem;
+}
+
+.tournament-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tournament-category-pills .macaron[aria-pressed="true"] {
+  background: var(--strawberry-light);
+}
+
+.tournament-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.tournament-pick-tile {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 14px;
+  border: 2px solid var(--ink-primary);
+  background: var(--surface-card);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tournament-pick-tile[data-picked="true"] {
+  background: var(--category-tint, var(--mint-light));
+  box-shadow: 0 3px 0 var(--ink-primary);
+}
+
+.pick-order {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--ink-primary);
+  background: var(--lemon);
+  font-size: .78rem;
+  font-weight: 950;
+}
+
+.tournament-header {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.tournament-draw-banner {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px dashed var(--taro-dark);
+  background: var(--taro-light);
+  font-weight: 850;
+  text-align: center;
+}
+
+.tournament-lineup {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tournament-lineup li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 2px solid var(--border-sketch);
+  background: var(--surface-card);
+}
+
+.tournament-lineup li[data-current="true"] {
+  border-color: var(--ink-primary);
+  background: var(--lemon-light);
+  box-shadow: 0 3px 0 var(--ink-primary);
+}
+
+.tournament-lineup li[data-done="true"] {
+  opacity: .72;
+}
+
+.tournament-lineup .game-art {
+  width: 44px;
+  height: 44px;
+}
+
+.lineup-copy {
+  display: grid;
+}
+
+.lineup-copy small {
+  color: var(--ink-muted);
+  font-size: .72rem;
+}
+
+.lineup-status {
+  margin-left: auto;
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.tournament-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tournament-podium {
+  justify-items: center;
+  text-align: center;
+}
+
+.podium-confetti {
+  font-size: 1.9rem;
+  letter-spacing: .3rem;
+}
+
+.podium-hero {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-radius: 22px;
+  border: var(--sketch-line);
+  background: var(--player-light);
+}
+
+.podium-hero svg {
+  width: 112px;
+  height: 112px;
+}
+
+.podium-score {
+  font-weight: 900;
+  color: var(--player-dark);
+}
+
+.podium-recap {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.podium-recap li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px dashed var(--border-sketch);
+  font-size: .88rem;
+}

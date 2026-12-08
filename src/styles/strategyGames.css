@@ -1,0 +1,420 @@
+/* Phase 4 strategy games: Gobblet Gobblers, Quoridor, Dots & Boxes. */
+
+/* === Gobblet Gobblers === */
+.gobblet-dock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gobblet-dock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 6px;
+  border-radius: 13px;
+  border: 2px solid var(--ink-primary);
+  background: var(--surface-card);
+  box-shadow: 0 2px 0 var(--ink-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gobblet-dock-btn[data-selected="true"] {
+  background: var(--lemon-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--ink-primary);
+}
+
+.gobblet-dock-btn:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.gobblet-count {
+  font-size: .72rem;
+  font-weight: 900;
+}
+
+.gobblet-board {
+  background: linear-gradient(145deg, #FFF7E8, #FFEAD2);
+  padding: clamp(10px, 2.5vmin, 20px);
+}
+
+.gobblet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vmin, 16px);
+  width: 100%;
+  height: 100%;
+}
+
+.gobblet-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 22px 26px 20px 24px;
+  border: 2.5px dashed #C7AA97;
+  background: #FFFDF8;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform .15s var(--bounce), background-color .15s ease;
+}
+
+.gobblet-cell[data-target="true"] {
+  border-style: solid;
+  border-color: var(--accent-success);
+  background: #F0FFF9;
+}
+
+.gobblet-cell[data-selected="true"] {
+  border-style: solid;
+  border-color: var(--taro-dark);
+  background: var(--taro-light);
+}
+
+.gobblet-cell[data-win="true"] {
+  border-style: solid;
+  border-color: var(--strawberry-dark);
+  background: var(--strawberry-light);
+}
+
+.gobblet-mochi {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 45% 45% / 58% 58% 42% 42%;
+  border: 2.5px solid var(--ink-primary);
+  background: radial-gradient(circle at 32% 24%, #FFFFFFB0 0 18%, transparent 50%),
+    var(--player-color);
+  box-shadow: 0 4px 0 var(--player-dark), inset 0 -4px 0 #43384D24;
+  pointer-events: none;
+}
+
+.gobblet-mochi[data-side="p2"] {
+  background: radial-gradient(circle at 32% 24%, #FFFFFFD0 0 18%, transparent 50%),
+    var(--player-light);
+}
+
+.gobblet-dock-btn .gobblet-mochi[data-size="1"] { width: 22px; height: 20px; }
+.gobblet-dock-btn .gobblet-mochi[data-size="2"] { width: 28px; height: 25px; }
+.gobblet-dock-btn .gobblet-mochi[data-size="3"] { width: 34px; height: 30px; }
+
+.gobblet-cell .gobblet-mochi[data-size="1"] { width: 42%; aspect-ratio: 1.08; }
+.gobblet-cell .gobblet-mochi[data-size="2"] { width: 62%; aspect-ratio: 1.08; }
+.gobblet-cell .gobblet-mochi[data-size="3"] { width: 82%; aspect-ratio: 1.08; }
+
+.gobblet-eyes {
+  font-size: clamp(.55rem, 2.2cqw, 1.05rem);
+  font-weight: 900;
+  color: var(--ink-primary);
+  letter-spacing: .04em;
+}
+
+.gobblet-dock-btn .gobblet-eyes {
+  display: none;
+}
+
+.gobblet-mark {
+  position: absolute;
+  bottom: 4%;
+  right: 9%;
+  font-size: clamp(.45rem, 1.2cqw, .75rem);
+  color: var(--ink-primary);
+}
+
+.gobblet-stack-badge {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-primary);
+  background: var(--lemon);
+  font-size: .68rem;
+  font-weight: 950;
+}
+
+.gobblet-target-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 18px;
+  border: 3px dashed var(--player-dark);
+  pointer-events: none;
+  animation: breathe-dot 1.4s ease-in-out infinite alternate;
+}
+
+/* === Quoridor === */
+.quoridor-dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quoridor-wall-count {
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1.8px solid var(--ink-primary);
+  background: var(--bg-cream);
+  font-size: .78rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.quoridor-mode-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.quoridor-pill {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: .78rem;
+}
+
+.quoridor-pill[aria-pressed="true"] {
+  background: var(--lemon);
+}
+
+.quoridor-board {
+  background: #E8C9A9;
+  padding: clamp(6px, 1.6vmin, 12px);
+}
+
+.quoridor-cells {
+  position: relative;
+  display: grid;
+  gap: clamp(4px, 1.1vmin, 8px);
+  width: 100%;
+  height: 100%;
+}
+
+.quoridor-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1.8px solid #B0866B;
+  background: #FFF9EE;
+  padding: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.quoridor-cell[data-p1-goal="true"] {
+  background: #FFEFF4;
+}
+
+.quoridor-cell[data-p2-goal="true"] {
+  background: #ECFAF8;
+}
+
+.quoridor-cell[data-legal="true"] {
+  background: #F4EEFF;
+  border-color: var(--taro-dark);
+}
+
+.quoridor-pawn {
+  width: 78%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--ink-primary);
+  background: var(--player-light);
+  box-shadow: 0 3px 0 var(--player-dark);
+  pointer-events: none;
+}
+
+.quoridor-pawn svg {
+  width: 85%;
+  height: 85%;
+}
+
+.quoridor-walls-svg {
+  position: absolute;
+  inset: clamp(6px, 1.6vmin, 12px);
+  width: calc(100% - clamp(12px, 3.2vmin, 24px));
+  height: calc(100% - clamp(12px, 3.2vmin, 24px));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.quoridor-wall-rect {
+  fill: #D46B35;
+  stroke: var(--ink-primary);
+  stroke-width: .045;
+}
+
+.quoridor-junctions {
+  position: absolute;
+  display: grid;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.quoridor-junction {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  width: 68%;
+  height: 68%;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  border: 2px dashed var(--ink-primary);
+  background: #FFFFFFD0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.quoridor-junction[data-valid="true"] {
+  background: #D8FFF0E0;
+  border-color: var(--mint-dark);
+}
+
+.quoridor-junction[data-valid="false"] {
+  background: #FFE5EAE0;
+  border-color: var(--accent-danger);
+  opacity: .55;
+}
+
+/* === Dots & Boxes === */
+.dots-board {
+  background: var(--bg-paper);
+  padding: clamp(12px, 3vmin, 24px);
+}
+
+.dots-matrix {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-items: center;
+}
+
+.dots-peg {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  border: 2px solid #FFFDF7;
+  box-shadow: 0 2px 0 #43384D33;
+  z-index: 2;
+}
+
+.dots-edge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.dots-edge-h {
+  min-height: 28px;
+}
+
+.dots-edge-v {
+  min-width: 28px;
+}
+
+.dots-line {
+  border-radius: 999px;
+  background: #E4D4C3;
+  transition: transform .15s var(--bounce), background-color .15s ease;
+}
+
+.dots-edge-h .dots-line {
+  width: 100%;
+  height: 8px;
+}
+
+.dots-edge-v .dots-line {
+  width: 8px;
+  height: 100%;
+}
+
+.dots-edge[data-claimed="false"]:not(:disabled):hover .dots-line {
+  background: var(--player-color);
+  opacity: .55;
+}
+
+.dots-edge[data-claimed="true"] .dots-line {
+  background: var(--player-color);
+  border: 1.8px solid var(--ink-primary);
+}
+
+.dots-edge[data-last="true"] .dots-line {
+  box-shadow: 0 0 0 2.5px var(--lemon);
+}
+
+.dots-box {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: transparent;
+}
+
+.dots-box[data-owned="true"] {
+  background: var(--player-light);
+}
+
+.dots-box[data-just-closed="true"] {
+  animation: box-pop .32s var(--bounce) both;
+}
+
+.dots-stamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74%;
+  height: 74%;
+}
+
+.dots-stamp svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dots-stamp small {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: .72rem;
+  font-weight: 950;
+  color: var(--player-dark);
+}
+
+@keyframes box-pop {
+  0% { transform: scale(.7); }
+  100% { transform: scale(1); }
+}
+
+@media (max-height: 540px) {
+  .gobblet-dock,
+  .quoridor-mode-pills {
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gobblet-target-ring,
+  .dots-box[data-just-closed="true"] {
+    animation: none;
+  }
+}
