@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+*.ipa
+ios/App/DerivedData/
+ios/App/App/Pods/
+ios/App/CapApp-SPM/symlinks/

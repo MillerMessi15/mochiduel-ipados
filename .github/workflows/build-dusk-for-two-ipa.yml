@@ -1,0 +1,78 @@
+name: Build iPadOS IPA (DuskForTwo)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'dusk-v*'
+
+defaults:
+  run:
+    working-directory: dusk-for-two
+
+jobs:
+  build-ipados:
+    name: Build Unsigned iPadOS IPA (DuskForTwo)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: dusk-for-two/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check & unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build web bundle & sync Capacitor iOS
+        run: |
+          rm -rf ios/App/CapApp-SPM/symlinks
+          mkdir -p ios/App/CapApp-SPM/symlinks
+          ln -sfn ../../../../node_modules/@capacitor/ios ios/App/CapApp-SPM/symlinks/capacitor-ios
+          npm run build
+          npx cap sync ios
+
+      - name: Build Release App (unsigned for Sideloadly / AltStore / SideStore)
+        run: |
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            TARGET_FLAG="-workspace ios/App/App.xcworkspace"
+          else
+            TARGET_FLAG="-project ios/App/App.xcodeproj"
+          fi
+          xcodebuild \
+            $TARGET_FLAG \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA artifact
+        run: |
+          APP_PATH="ios/DerivedData/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP_PATH"
+          mkdir -p build-ipa/Payload
+          cp -R "$APP_PATH" build-ipa/Payload/
+          cd build-ipa
+          zip -r -y ../DuskForTwo-iPadOS-unsigned.ipa Payload
+
+      - name: Upload iPadOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DuskForTwo-iPadOS-unsigned
+          path: dusk-for-two/DuskForTwo-iPadOS-unsigned.ipa
+          retention-days: 30
